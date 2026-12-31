@@ -50,7 +50,8 @@ enum class GlobMode {
 /// '...' to mean recursive directory search.
 ///
 /// @param basePath The path in which to search. If empty, uses the current working directory.
-/// @param pattern The pattern to match against paths
+/// @param pattern The pattern to match against paths. For file searches it must be nonempty
+///                after environment variable expansion.
 /// @param mode The type of search to perform (either for files or for directories)
 /// @param results The list of paths that matched the given pattern
 /// @param expandEnvVars If true, environment variables references in the pattern will

@@ -226,6 +226,12 @@ SLANG_EXPORT GlobRank svGlob(const fs::path& basePath, std::string_view pattern,
         patternPath = fs::path(pattern);
     }
 
+    // Reject file pattern if empty even after expansion.
+    if (mode == GlobMode::Files && patternPath.empty()) {
+        ec = make_error_code(std::errc::invalid_argument);
+        return GlobRank::ExactPath;
+    }
+
     // Normalize the path to remove duplicate separators, figure out
     // whether we have an absolute path, etc.
     patternPath = patternPath.lexically_normal();

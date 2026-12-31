@@ -538,7 +538,7 @@ void SourceLoader::addFilesInternal(std::string_view pattern, const fs::path& ba
     std::error_code ec;
     auto rank = svGlob(basePath, pattern, GlobMode::Files, files, expandEnvVars, ec);
 
-    if (ec && !dirPrefixes.empty()) {
+    if (ec && ec != std::errc::invalid_argument && !dirPrefixes.empty()) {
         // The file was not found at the given path; try prepending each
         // registered directory prefix in the order they were added.
         auto patternStr = "/"s + std::string(pattern);

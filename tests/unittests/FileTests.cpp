@@ -128,6 +128,8 @@ static void globAndCheck(const fs::path& basePath, std::string_view pattern, Glo
 
 TEST_CASE("File globbing") {
     auto testDir = findTestDir();
+    globAndCheck(testDir, "", GlobMode::Files, GlobRank::ExactPath,
+                 make_error_code(std::errc::invalid_argument), {});
     globAndCheck(testDir, "*st?.sv", GlobMode::Files, GlobRank::WildcardName, {},
                  {"test2.sv", "test3.sv", "test4.sv", "test5.sv", "test6.sv", "test7.sv"});
     globAndCheck(testDir, "system", GlobMode::Files, GlobRank::ExactPath,
@@ -155,6 +157,7 @@ TEST_CASE("File globbing") {
 
 TEST_CASE("Directory globbing") {
     auto testDir = findTestDir();
+    globAndCheck(testDir, "", GlobMode::Directories, GlobRank::Directory, {}, {"data"});
     globAndCheck(testDir, "*st?.sv", GlobMode::Directories, GlobRank::WildcardName, {}, {});
     globAndCheck(testDir, "system", GlobMode::Directories, GlobRank::ExactPath, {}, {"system"});
     globAndCheck(testDir, "system/", GlobMode::Directories, GlobRank::ExactPath, {}, {"system"});
