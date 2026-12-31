@@ -25,12 +25,32 @@ namespace slang::driver {
 using namespace syntax;
 
 SourceLoader::SourceLoader(SourceManager& sourceManager) : sourceManager(sourceManager) {
-    // When searching for library modules we will always include these extensions
-    // in addition to anything the user provides.
-    uniqueExtensions.emplace(".v"sv);
-    uniqueExtensions.emplace(".sv"sv);
-    for (const auto& ext : uniqueExtensions)
-        searchExtensions.emplace_back(ext);
+    resetSearchExtensions();
+}
+
+void SourceLoader::clearInputs() {
+    fileEntries.clear();
+    fileIndex.clear();
+    unitEntries.clear();
+    dirPrefixes.clear();
+    searchDirectories.clear();
+    resetSearchExtensions();
+    bufferWarningOptions.clear();
+    errors.clear();
+    libraryMapTrees.clear();
+
+    // Library maps can add include directories, but the libraries themselves
+    // are referenced by source buffers and syntax trees from earlier loads.
+    for (auto& [_, library] : libraries)
+        library->includeDirs.clear();
+}
+
+void SourceLoader::resetSearchExtensions() {
+    searchExtensions.clear();
+    uniqueExtensions.clear();
+
+    addSearchExtension(".v");
+    addSearchExtension(".sv");
 }
 
 void SourceLoader::addBuffer(SourceBuffer buffer) {

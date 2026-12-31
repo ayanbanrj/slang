@@ -71,6 +71,12 @@ public:
     SourceLoader(const SourceLoader& other) = delete;
     SourceLoader(SourceLoader&& other) = default;
 
+    /// Clears the registered files, units, library maps, search paths, and load diagnostics.
+    /// Restores the default search extensions and clears library-specific include directories.
+    /// The source manager and its cached buffers are unaffected. Source libraries retain their
+    /// identity so previously returned syntax trees can still refer to them.
+    void clearInputs();
+
     /// @brief Adds a pre-loaded buffer
     void addBuffer(SourceBuffer buffer);
 
@@ -249,6 +255,7 @@ private:
                      std::pair<const FileEntry*, std::error_code>,
                      std::pair<SourceBuffer, const UnitEntry*>>;
 
+    void resetSearchExtensions();
     void addFilesInternal(std::string_view pattern, const std::filesystem::path& basePath,
                           bool isLibraryFile, const SourceLibrary* library, const UnitEntry* unit,
                           bool expandEnvVars);

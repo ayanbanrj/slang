@@ -425,6 +425,7 @@ void registerCompilation(nb::module_& m, nb::module_& ast, nb::module_& driver) 
 
     nb::class_<SourceLoader> sourceLoader(driver, "SourceLoader");
     sourceLoader.def(nb::init<SourceManager&>(), "sourceManager"_a)
+        .def("clearInputs", &SourceLoader::clearInputs)
         .def("addFiles", &SourceLoader::addFiles, "pattern"_a)
         .def("addLibraryFiles", &SourceLoader::addLibraryFiles, "libraryName"_a, "pattern"_a)
         .def("addSearchDirectories", &SourceLoader::addSearchDirectories, "pattern"_a)
