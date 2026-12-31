@@ -218,21 +218,19 @@ std::vector<SourceBuffer> SourceLoader::loadSources() {
     return results;
 }
 
-SourceBuffer SourceLoader::findBuffer(std::string_view name) const {
+SourceBuffer SourceLoader::findBuffer(std::string_view name, bool skipCached) const {
     for (auto& dir : searchDirectories) {
         fs::path path(dir);
         path /= name;
 
         for (auto& ext : searchExtensions) {
             path.replace_extension(ext);
-            if (!sourceManager.isCached(path)) {
-                // This file is never part of a library because if
-                // it was we would have already loaded it earlier.
-                auto readResult = sourceManager.readSource(path);
-                if (readResult) {
-                    return *readResult;
-                }
-            }
+            if (skipCached && sourceManager.isCached(path))
+                continue;
+
+            auto buffer = sourceManager.readSource(path);
+            if (buffer)
+                return *buffer;
         }
     }
     return {};

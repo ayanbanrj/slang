@@ -181,8 +181,9 @@ public:
     /// it does not exist. Returns nullptr if @a name is empty.
     SourceLibrary* getOrAddLibrary(std::string_view name);
 
-    /// Find a source buffer by searching through libraries added via -y
-    SourceBuffer findBuffer(std::string_view name) const;
+    /// Find a source buffer by searching through libraries added via -y.
+    /// Set @a skipCached to false to allow previously read files to be parsed again.
+    SourceBuffer findBuffer(std::string_view name, bool skipCached = true) const;
 
     /// Load trees using a custom buffer finder function
     /// Result is stored in the same syntaxTree list
