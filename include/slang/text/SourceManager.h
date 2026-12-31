@@ -61,6 +61,9 @@ public:
     /// and that path does not exist or is not a directory.
     std::error_code addUserDirectories(std::string_view pattern);
 
+    /// Clears user include directories without affecting system directories or cached buffers.
+    void clearUserDirectories();
+
     /// Gets the source line number for a given source location.
     size_t getLineNumber(SourceLocation location) const;
 

@@ -50,6 +50,11 @@ std::error_code SourceManager::addUserDirectories(std::string_view pattern) {
     return ec;
 }
 
+void SourceManager::clearUserDirectories() {
+    std::unique_lock<std::shared_mutex> lock(includeDirMutex);
+    userDirectories.clear();
+}
+
 size_t SourceManager::getLineNumber(SourceLocation location) const {
     std::shared_lock<std::shared_mutex> lock(mutex);
     SourceLocation fileLocation = getFullyExpandedLocImpl(location, lock);
